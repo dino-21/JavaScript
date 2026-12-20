@@ -1,0 +1,680 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>JavaScript 기초 교안 | 생성형 AI 과정</title><style>
+:root{--ink:#14212c;--muted:#657477;--teal:#107b77;--dark:#0c5355;--line:#dce5e3;--bg:#f4f7f6;--side:260px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;color:var(--ink);background:var(--bg);font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.65}a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}button{font:inherit;cursor:pointer}.sidebar{position:fixed;inset:0 auto 0 0;width:var(--side);background:white;border-right:1px solid var(--line);overflow-y:auto;padding:27px 15px 25px;scrollbar-width:thin;z-index:10}.side-home{font-size:13px;font-weight:700;color:#354547;display:inline-block;margin:0 10px 17px}.brand{margin:0 10px 4px;font-size:18px;font-weight:800;letter-spacing:-.03em}.side-desc{font-size:12px;color:var(--muted);margin:0 10px}.side-rule{border:0;border-top:5px solid #e0e8e6;border-radius:4px;margin:18px 10px}.nav-group{margin:0 0 19px}.group-title{display:block;color:var(--dark);font-size:12px;font-weight:800;padding:4px 10px 6px;letter-spacing:.01em}.topic-link{display:block;padding:7px 10px;border-radius:7px;font-size:13px;color:#354346;line-height:1.45}.topic-link:hover{background:#e6f3f1;text-decoration:none}.topic-link.active{color:#fff;background:var(--teal);font-weight:700}.page{margin-left:var(--side);padding:40px 38px 60px;max-width:1360px}.hero{padding:32px 36px 33px;background:linear-gradient(118deg,#0e5657,#10726f 56%,#176d86);color:#fff;border-radius:22px}.hero-label{display:inline-block;padding:4px 12px;background:#ffffff24;border-radius:20px;font-weight:700;font-size:13px}.hero h1{font-size:clamp(27px,3.2vw,42px);line-height:1.28;letter-spacing:-.04em;margin:12px 0 9px}.hero p{font-size:15px;color:#e0f1f1;margin:0}.reference{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px dashed #aebdbb;background:white;border-radius:15px;padding:13px 18px;margin-top:17px;font-size:13px}.reference span{color:var(--muted)}.reference a{color:#fff;background:#182630;padding:8px 13px;border-radius:18px;font-weight:700;white-space:nowrap}.step-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:23px 0 30px}.step{display:block;min-width:0;background:#fff;border:1px solid var(--line);border-radius:11px;padding:13px 12px;color:var(--ink);font-size:13px}.step b{display:block;color:var(--teal);font-size:13px;margin-bottom:4px}.step.active,.step:hover{background:#e4f3f1;border-color:var(--teal);text-decoration:none;box-shadow:inset 0 0 0 1px var(--teal)}.section-title{display:flex;align-items:center;gap:10px;margin:32px 0 13px}.section-title span{font-size:13px;font-weight:800;background:#1b2330;color:white;border-radius:6px;padding:4px 10px;white-space:nowrap}.section-title h2{font-size:23px;letter-spacing:-.03em;margin:0;line-height:1.35}.day-card{padding:15px 24px 23px;background:#fff;border:1px solid var(--line);border-radius:17px}.topics{list-style:none;padding:0;margin:0}.topic{padding:13px 0;border-bottom:1px solid #e7edeb;scroll-margin-top:12px}.topic:last-child{border-bottom:0}.topic-heading{display:flex;align-items:flex-start;gap:10px}.topic-no{background:#e2f1ef;color:var(--dark);font-size:12px;font-weight:800;min-width:24px;height:24px;display:grid;place-items:center;border-radius:6px;margin-top:2px}.topic h3{font-size:16px;font-weight:700;margin:0;line-height:1.6}.topic ul{margin:7px 0 0 34px;padding:0 0 0 17px;font-size:14px;color:#475c60}.topic ul li{margin:3px 0}code{background:#eaf3f2;color:#165d5b;border-radius:4px;padding:2px 5px;font-size:.91em;overflow-wrap:anywhere}.practice{background:#e2f2ef;border-radius:10px;padding:13px 15px;margin-top:16px;font-size:14px;color:#254946}.practice strong{color:#0b6965;margin-right:8px}.refs{display:flex;gap:7px 12px;flex-wrap:wrap;align-items:baseline;margin-top:14px;font-size:12px}.refs span{font-weight:700;color:var(--muted)}.refs a{font-weight:600}footer{margin-top:32px;text-align:center;font-size:12px;color:var(--muted)}.mobile-header{display:none}
+@media(min-width:1200px){.page{padding-left:42px;padding-right:42px}}@media(max-width:950px){:root{--side:240px}.page{padding:26px 22px}.hero{padding:26px}.step-grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:700px){html{scroll-padding-top:73px}.sidebar{transform:translateX(-100%);transition:transform .2s}.sidebar.open{transform:translateX(0);box-shadow:0 0 0 100vmax #14212c60}.page{margin-left:0;padding:18px 14px 38px}.mobile-header{display:flex;position:sticky;top:0;z-index:11;justify-content:space-between;align-items:center;background:white;padding:10px 15px;border-bottom:1px solid var(--line);font-weight:800}.mobile-header button{border:1px solid var(--line);background:#fff;color:var(--dark);padding:6px 12px;border-radius:8px}.sidebar{top:58px}.hero{padding:24px}.reference{flex-direction:column;align-items:flex-start}.step-grid{grid-template-columns:repeat(2,1fr)}.day-card{padding:12px 16px 18px}.section-title h2{font-size:20px}.topic h3{font-size:15px}}
+@media print{body{background:white}.sidebar,.mobile-header,.step-grid{display:none}.page{margin:0;padding:0;max-width:none}.hero{color:#14212c;background:white;padding:8px 0}.hero p{color:#475c60}.hero-label{padding:0;color:#475c60}.reference{padding:8px 0;border:none}.reference a{background:white;color:#0b6965}.day-card{border-color:#aab8b6;padding:8px 14px}.topic{break-inside:avoid}.section-title{break-after:avoid}.practice{background:white;border:1px solid #aab8b6}.section-title span{background:white;color:#14212c;border:1px solid #aab8b6}}
+
+.lesson{margin:10px 0 7px 34px}.explain{font-size:14px;margin:9px 0 14px;color:#35484a;line-height:1.85}.example{border-radius:11px;overflow:hidden;background:#172533;color:#e6f3f1;margin:10px 0}.codebar{padding:8px 14px;background:#223747;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;font-weight:700;color:#e5f1f2}.copy-code{background:#344d5b;color:#fff;border:1px solid #637d85;border-radius:6px;padding:4px 9px;font-size:12px}.copy-code:hover{background:#376f73}.example pre{margin:0;padding:16px;overflow:auto;line-height:1.7;tab-size:2;font-size:13px}.example code{background:transparent;padding:0;color:#e5f3f1;font-family:Consolas,"D2Coding",monospace;font-size:inherit;overflow-wrap:normal}.output{background:#f0f7f5;border-left:3px solid #55a59d;padding:10px 12px;margin:0 0 16px;border-radius:4px;font-size:13px;color:#314b49}.output strong{color:#0e6762;display:block;margin-bottom:4px}.diagram,.live{background:#f5faf9;border:1px dashed #9fc4bf;border-radius:11px;margin-top:15px;padding:16px;color:#254d4b}.diagram pre{font-family:Consolas,monospace;white-space:pre-wrap;font-size:14px;margin:8px 0}.diagram-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.diagram-grid>div{background:white;border:1px solid #d3e3df;border-radius:8px;padding:12px}.diagram-grid p{margin:6px 0;font-size:13px}.diagram-grid small{color:#657477}.live h4{margin:0 0 8px;font-size:15px}.live form{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.live input{width:125px;border:1px solid #b6ccca;padding:8px;border-radius:5px;font:inherit}.live button{background:#107b77;color:#fff;border:0;border-radius:6px;padding:7px 12px;margin:3px 4px 3px 0;font-size:13px}.live pre{white-space:pre-wrap;color:#173e3b;background:#fff;border:1px solid #dce5e3;padding:12px;border-radius:7px;font-size:13px;margin-bottom:0}@media(max-width:700px){.lesson{margin-left:0}.diagram-grid{grid-template-columns:1fr}.example pre{font-size:12px}}@media print{.copy-code,.live button{display:none}.topic{break-inside:auto}.example{background:white;color:#172533;border:1px solid #abc}.codebar{background:#eff4f3;color:#172533}.example code{color:#172533}.example pre{white-space:pre-wrap;overflow:visible}.lesson{margin-left:0}}
+ 
+.lesson-details summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;padding:6px 2px;border-radius:7px}.lesson-details summary::-webkit-details-marker{display:none}.lesson-details summary:hover{background:#eaf5f3}.lesson-details summary:focus-visible{outline:2px solid #107b77;outline-offset:3px}.lesson-details .topic-heading{flex:1}.expand-label{display:flex;align-items:center;gap:6px;color:#107b77;font-size:12px;font-weight:700;white-space:nowrap}.expand-label:after{content:"＋";font-size:16px}.open-label{display:none}.lesson-details[open] .open-label{display:inline}.lesson-details[open] .closed-label{display:none}.lesson-details[open] .expand-label:after{content:"−"}.lesson-details[open] summary{background:#e2f1ef;padding:9px}.lesson-details[open] .lesson{padding-top:6px}.lesson-details:not([open]) .lesson{display:none}.topic:target summary{outline:2px solid #107b77;outline-offset:2px}#element-list{padding-left:24px}#element-status{font-size:13px;color:#496663}@media print{.expand-label{display:none}.lesson-details:not([open])>.lesson{display:block}.lesson-details:not([open])>ul{display:block}}
+ 
+.step-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.trace-table{border-collapse:collapse;width:100%;font-size:14px;background:white;margin-top:10px;text-align:center}.trace-table th,.trace-table td{border:1px solid #d0e2df;padding:9px 12px}.trace-table thead th{background:#dcefeb;color:#155d58}.trace-table tbody tr:last-child{background:#f0f8f6}.table-scroll{overflow-x:auto}.diagram p:last-child{margin-bottom:0}@media(max-width:950px){.step-grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:700px){.step-grid{grid-template-columns:repeat(2,1fr)}}
+ 
+@media(min-width:951px){.step-grid{grid-template-columns:repeat(7,minmax(0,1fr))}.step{padding:12px 9px}}
+</style></head><body><div class="mobile-header"><span>JavaScript 교안</span><button id="menu-toggle" aria-controls="sidebar" aria-expanded="false">목차 열기</button></div><aside class="sidebar" id="sidebar"><a class="side-home" href="#overview">↑ 전체 목차</a><div class="brand">JavaScript 기초 교안</div><p class="side-desc">생성형 AI 과정 · 5일 / 40시간</p><hr class="side-rule"><nav aria-label="세부 강의 목차"><div class="nav-group"><a class="group-title" href="#day1">DAY 1 · 기본 문법</a><a class="topic-link" href="#day1-1">1. 자바스크립트 개요 및 실행 방법</a><a class="topic-link" href="#day1-2">2. 변수와 상수 (var, let, const)</a><a class="topic-link" href="#day1-3">3. 데이터 타입</a><a class="topic-link" href="#day1-4">4. 연산자</a><a class="topic-link" href="#day1-5">5. 조건문 (if, switch)</a><a class="topic-link" href="#day1-6">6. 반복문 (for, while)</a><a class="topic-link" href="#day1-7">7. 이중 반복문</a><a class="topic-link" href="#day1-8">8. 예외처리 및 입력값 검증</a></div><div class="nav-group"><a class="group-title" href="#day2">DAY 2 · 배열 · 함수</a><a class="topic-link" href="#day2-1">1. 배열의 개념과 생성 방법</a><a class="topic-link" href="#day2-2">2. 배열의 인덱스와 반복문</a><a class="topic-link" href="#day2-3">3. 다차원 배열</a><a class="topic-link" href="#day2-4">4. 함수의 개념과 필요성</a><a class="topic-link" href="#day2-5">5. 매개변수와 전달인자</a><a class="topic-link" href="#day2-6">6. 반환값 (return)</a><a class="topic-link" href="#day2-7">7. 지역변수와 전역변수</a><a class="topic-link" href="#day2-8">8. 호이스팅</a><a class="topic-link" href="#day2-9">9. 화살표 함수</a><a class="topic-link" href="#day2-10">10. 콜백 함수</a></div><div class="nav-group"><a class="group-title" href="#day3">DAY 3 · 객체 · JSON</a><a class="topic-link" href="#day3-1">1. 객체의 개념</a><a class="topic-link" href="#day3-2">2. 원시 타입과 참조 타입</a><a class="topic-link" href="#day3-3">3. 사용자 정의 객체</a><a class="topic-link" href="#day3-4">4. 내장 객체</a><a class="topic-link" href="#day3-5">5. JSON 객체</a></div><div class="nav-group"><a class="group-title" href="#stats">종합 실습 · 성적 계산</a><a class="topic-link" href="#stats-1">1. for문으로 최댓값·최솟값·평균</a><a class="topic-link" href="#stats-2">2. function으로 최댓값·최솟값·평균</a><a class="topic-link" href="#stats-3">3. object로 최댓값·최솟값·평균</a><a class="topic-link" href="#stats-4">4. 다차원 배열 성적 처리</a></div><div class="nav-group"><a class="group-title" href="#day4">DAY 4 · DOM · 이벤트</a><a class="topic-link" href="#day4-1">1. BOM의 개념과 구조</a><a class="topic-link" href="#day4-2">2. DOM의 개념과 트리 구조</a><a class="topic-link" href="#day4-3">3. HTML 요소 선택 (getElementById(), querySelector(), querySelectorAll())</a><a class="topic-link" href="#day4-4">4. HTML 요소의 내용 및 스타일 변경</a><a class="topic-link" href="#day4-5">5. HTML 요소 생성 및 삭제</a><a class="topic-link" href="#day4-6">6. 이벤트와 이벤트 핸들러</a><a class="topic-link" href="#day4-7">7. 이벤트 리스너 (addEventListener())</a><a class="topic-link" href="#day4-8">8. 폼 데이터 처리</a></div><div class="nav-group"><a class="group-title" href="#day5">DAY 5 · 비동기 통신</a><a class="topic-link" href="#day5-1">1. 동기 방식과 비동기 방식</a><a class="topic-link" href="#day5-2">2. 콜백 함수와 비동기 처리</a><a class="topic-link" href="#day5-3">3. Promise</a><a class="topic-link" href="#day5-4">4. async / await</a><a class="topic-link" href="#day5-5">5. HTTP 요청과 응답</a><a class="topic-link" href="#day5-6">6. Fetch API</a><a class="topic-link" href="#day5-7">7. Open API 활용</a><a class="topic-link" href="#day5-8">8. FastAPI와 JavaScript 연동</a></div><div class="nav-group"><a class="group-title" href="#es6">React 준비 · ES6+</a><a class="topic-link" href="#es6-1">1. let · const</a><a class="topic-link" href="#es6-2">2. 화살표 함수</a><a class="topic-link" href="#es6-3">3. 템플릿 리터럴 (백틱)</a><a class="topic-link" href="#es6-4">4. map · filter</a><a class="topic-link" href="#es6-5">5. 구조 분해 할당 (Destructuring)</a><a class="topic-link" href="#es6-6">6. Spread · Rest (...)</a><a class="topic-link" href="#es6-7">7. 삼항 연산자</a><a class="topic-link" href="#es6-8">8. class · constructor</a><a class="topic-link" href="#es6-9">9. 모듈 (export · import)</a></div></nav></aside><main class="page" id="overview"><header class="hero"><span class="hero-label">JavaScript · 생성형 AI반</span><h1>JavaScript 기초 교안<br>기본 문법부터 AI 웹서비스까지</h1><p>총 5일 · 하루 8시간 · 개념 · 예제 코드 · 실습</p></header><div class="reference"><span>왼쪽 목차를 클릭하면 개념과 예제 코드가 펼쳐집니다. 짧은 코드는 F12 콘솔에서, document.write() 예제는 새 HTML 파일에 복사하여 실행하세요. DOM · 이벤트 · 비동기 통신은 안전하게 화면을 갱신하도록 기존 방식으로 작성합니다.</span></div><nav class="step-grid" aria-label="일차별 바로가기"><a class="step" href="#day1"><b>Day 1</b>기본 문법</a><a class="step" href="#day2"><b>Day 2</b>배열 · 함수</a><a class="step" href="#day3"><b>Day 3</b>객체 · JSON</a><a class="step" href="#stats"><b>종합 실습</b>성적 계산</a><a class="step" href="#day4"><b>Day 4</b>DOM · 이벤트</a><a class="step" href="#day5"><b>Day 5</b>비동기 통신</a><a class="step" href="#es6"><b>React 준비</b>ES6+ 문법</a></nav><section class="day" id="day1"><div class="section-title"><span>DAY 1</span><h2>기본 문법과 제어문</h2></div><div class="day-card"><ol class="topics"><li id="day1-1" class="topic"><details class="lesson-details" open><summary><div class="topic-heading"><span class="topic-no">1</span><h3>자바스크립트 개요 및 실행 방법</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">JavaScript는 웹페이지를 동적으로 동작하게 합니다. 브라우저의 F12 → Console에서 아래 코드를 실행하세요. HTML에서는 script 태그 안에 작성합니다.</p><div class="example"><div class="codebar"><span>예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>console.log(&quot;Hello, JavaScript!&quot;);</code></pre></div><div class="output"><strong>실행 결과</strong><div>Hello, JavaScript!</div></div></div></details></li><li id="day1-2" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">2</span><h3>변수와 상수 (<code>var</code>, <code>let</code>, <code>const</code>)</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">var는 함수 스코프, let과 const는 블록 스코프입니다. let은 재할당 가능, const는 재할당 불가능합니다. 새 코드에서는 let과 const를 우선 사용합니다.</p><div class="example"><div class="codebar"><span>예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>var name = &quot;홍길동&quot;;
+let score = 80;
+score = 90;
+const subject = &quot;JavaScript&quot;;
+console.log(name, score, subject);</code></pre></div><div class="output"><strong>실행 결과</strong><div>홍길동 90 JavaScript</div></div></div></details></li><li id="day1-3" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">3</span><h3>데이터 타입</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">문자열, 숫자, 불리언, undefined, null, bigint, symbol은 원시 타입입니다. 배열·함수는 객체 계열입니다. typeof null은 역사적인 이유로 object를 반환합니다.</p><div class="example"><div class="codebar"><span>예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>console.log(typeof &quot;로이&quot;); // string
+console.log(typeof 15);     // number
+console.log(typeof true);   // boolean
+let x;
+console.log(typeof x);      // undefined
+console.log(typeof null);   // object
+console.log(Array.isArray([1, 2]));</code></pre></div><div class="output"><strong>실행 결과</strong><div>string / number / boolean / undefined / object / true</div></div></div></details></li><li id="day1-4" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">4</span><h3>연산자</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">산술, 비교, 논리, 대입 연산자를 익힙니다. 값과 타입을 함께 검사하는 ===를 우선 사용합니다.</p><div class="example"><div class="codebar"><span>예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>let a = 10, b = 3;
+console.log(a+b, a-b, a*b, a/b, a%b);
+console.log(10 === &quot;10&quot;); // false
+console.log(a &gt; 5 &amp;&amp; b &lt; 5); // true
+a++;
+console.log(a);</code></pre></div><div class="output"><strong>실행 결과</strong><div>13 7 30 3.333… 1 / false / true / 11</div></div></div></details></li><li id="day1-5" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">5</span><h3>조건문 (<code>if</code>, <code>switch</code>)</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">조건에 따라 실행 경로를 선택합니다. 여러 조건은 if/else if, 구체적인 값 비교는 switch를 사용할 수 있습니다.</p><div class="example"><div class="codebar"><span>HTML 파일 · 예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>&lt;script&gt;
+  const score = 85;
+  if (score &gt;= 90) {
+    document.write(&quot;A&quot;, &quot;&lt;br&gt;&quot;);
+  } else if (score &gt;= 80) {
+    document.write(&quot;B&quot;, &quot;&lt;br&gt;&quot;);
+  } else {
+    document.write(&quot;C&quot;, &quot;&lt;br&gt;&quot;);
+  }
+  const day = 1;
+  switch (day) {
+    case 1: document.write(&quot;월요일&quot;, &quot;&lt;br&gt;&quot;); break;
+    default: document.write(&quot;다른 요일&quot;, &quot;&lt;br&gt;&quot;);
+  }
+&lt;/script&gt;</code></pre></div><div class="output"><strong>실행 결과</strong><div>B / 월요일</div></div></div></details></li><li id="day1-6" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">6</span><h3>반복문 (<code>for</code>, <code>while</code>)</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">for는 반복 횟수가 정해진 경우 편리합니다. while은 조건이 참인 동안 반복합니다. 구구단 3단을 두 가지 방식으로 출력하세요.</p><div class="example"><div class="codebar"><span>HTML 파일 · 예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>&lt;script&gt;
+  for (let i = 1; i &lt;= 9; i++) {
+    document.write(&quot;3 x &quot; + i + &quot; = &quot; + 3*i, &quot;&lt;br&gt;&quot;);
+  }
+  let i = 1;
+  while (i &lt;= 9) {
+    document.write(&quot;3 x &quot; + i + &quot; = &quot; + 3*i, &quot;&lt;br&gt;&quot;);
+    i++;
+  }
+&lt;/script&gt;</code></pre></div><div class="output"><strong>실행 결과</strong><div>3 x 1 = 3부터 3 x 9 = 27까지 두 번 출력</div></div></div></details></li><li id="day1-7" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">7</span><h3>이중 반복문</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">바깥 반복문 한 번마다 안쪽 반복문이 모두 실행됩니다. 구구단 전체 또는 별 찍기를 연습합니다.</p><div class="example"><div class="codebar"><span>HTML 파일 · 예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>&lt;script&gt;
+  for (let dan = 2; dan &lt;= 9; dan++) {
+    for (let i = 1; i &lt;= 9; i++) {
+      document.write(dan + &quot; x &quot; + i + &quot; = &quot; + dan*i, &quot;&lt;br&gt;&quot;);
+    }
+  }
+  for (let row = 1; row &lt;= 5; row++) {
+    let stars = &quot;&quot;;
+    for (let col = 1; col &lt;= row; col++) stars += &quot;*&quot;;
+    document.write(stars, &quot;&lt;br&gt;&quot;);
+  }
+&lt;/script&gt;</code></pre></div><div class="output"><strong>실행 결과</strong><div>2~9단 총 72줄, 별 1~5개가 순서대로 출력됩니다.</div></div></div></details></li><li id="day1-8" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">8</span><h3>예외처리 및 입력값 검증</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><ul><li>숫자와 문자 구분</li><li>구구단 2~9단 입력값 검증</li><li><code>try</code>, <code>catch</code> 기초</li></ul><div class="lesson"><p class="explain">블로그의 반복 입력 방식 구구단 예제를 보완했습니다. prompt는 문자열 또는 null을 반환합니다. Number로 변환하고 정수와 범위를 검사합니다. parseInt는 3.5나 3abc를 3으로 읽을 수 있어 엄격한 검증에는 적합하지 않습니다.</p><div class="example"><div class="codebar"><span>HTML 파일 · 예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>&lt;script&gt;
+  let dan;
+  while (true) {
+    const input = prompt(&quot;2~9 사이 정수를 입력하세요&quot;);
+    if (input === null) break;
+    dan = Number(input);
+    if (input.trim() !== &quot;&quot; &amp;&amp;
+        Number.isInteger(dan) &amp;&amp; dan &gt;= 2 &amp;&amp; dan &lt;= 9) {
+      for (let i = 1; i &lt;= 9; i++) {
+        document.write(dan + &quot; x &quot; + i + &quot; = &quot; + dan*i, &quot;&lt;br&gt;&quot;);
+      }
+      break;
+    }
+    alert(&quot;2~9 사이의 정수만 입력하세요.&quot;);
+  }
+&lt;/script&gt;</code></pre></div><div class="output"><strong>실행 결과</strong><div>3 → 3단 출력 / 1, 10, 3.5, abc, 빈 문자열 → 재입력 / 취소 → 종료</div></div><div class="example"><div class="codebar"><span>HTML 파일 · 추가 예제 · try / catch</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>&lt;script&gt;
+  function checkDan(input) {
+    const dan = Number(input);
+    if (input === null || String(input).trim() === &quot;&quot; ||
+        !Number.isInteger(dan) || dan &lt; 2 || dan &gt; 9) {
+      throw new Error(&quot;2~9 사이 정수를 입력하세요.&quot;);
+    }
+    return dan;
+  }
+  try {
+    const dan = checkDan(&quot;10&quot;); // &quot;3&quot;으로 바꿔 테스트
+    document.write(dan + &quot;단&quot;, &quot;&lt;br&gt;&quot;);
+  } catch (error) {
+    document.write(error.message, &quot;&lt;br&gt;&quot;);
+  }
+&lt;/script&gt;</code></pre></div><div class="output"><strong>실행 결과</strong><div>2~9 사이 정수를 입력하세요.</div></div><div class="live"><h4>직접 실행 · 구구단 2~9단</h4><form id="dan-form"><label for="dan-input">단수</label><input id="dan-input" placeholder="2~9 입력" value="3" inputmode="decimal"><button type="submit">실행</button></form><pre id="dan-output" aria-live="polite">실행 버튼을 눌러보세요.</pre></div></div></details></li></ol><div class="practice"><strong>실습</strong>구구단, 구구단 예외처리, 별 찍기</div>
+</div></section><section class="day" id="day2"><div class="section-title"><span>DAY 2</span><h2>배열과 함수</h2></div><div class="day-card"><ol class="topics"><li id="day2-1" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">1</span><h3>배열의 개념과 생성 방법</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">배열은 여러 값을 순서대로 저장합니다. 배열 리터럴 []을 주로 사용하며, push로 값을 추가할 수 있습니다.</p><div class="example"><div class="codebar"><span>예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>const scores = [80, 90, 70];
+const names = new Array(&quot;로이&quot;, &quot;해피&quot;);
+scores.push(100);
+console.log(scores, names);</code></pre></div><div class="output"><strong>실행 결과</strong><div>[80, 90, 70, 100] / [&quot;로이&quot;, &quot;해피&quot;]</div></div></div></details></li><li id="day2-2" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">2</span><h3>배열의 인덱스와 반복문</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">인덱스는 0부터 시작합니다. for...of는 값을, for...in은 열거 가능한 키를 순회합니다. 배열에는 기본적으로 for...of 또는 인덱스 반복을 권장합니다.</p><div class="example"><div class="codebar"><span>HTML 파일 · 예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>&lt;script&gt;
+  const scores = [80, 90, 70];
+  for (let i = 0; i &lt; scores.length; i++) {
+    document.write(i, &quot; &quot;, scores[i], &quot;&lt;br&gt;&quot;);
+  }
+  for (const score of scores) document.write(score, &quot;&lt;br&gt;&quot;);
+&lt;/script&gt;</code></pre></div><div class="output"><strong>실행 결과</strong><div>0 80 / 1 90 / 2 70 / 80 / 90 / 70</div></div></div></details></li><li id="day2-3" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">3</span><h3>다차원 배열</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">배열 안에 배열을 넣으면 행과 열 형태의 데이터를 표현할 수 있습니다.</p><div class="example"><div class="codebar"><span>HTML 파일 · 예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>&lt;script&gt;
+  const scores = [
+    [80, 90],
+    [70, 85],
+    [100, 95]
+  ];
+  document.write(scores[0][1], &quot;&lt;br&gt;&quot;); // 첫 학생의 영어
+  for (const [math, english] of scores) {
+    document.write((math + english) / 2, &quot;&lt;br&gt;&quot;);
+  }
+&lt;/script&gt;</code></pre></div><div class="output"><strong>실행 결과</strong><div>90 / 85 / 77.5 / 97.5</div></div><div class="diagram"><strong>2차원 배열의 행과 열</strong><div class="table-scroll"><table class="trace-table"><thead><tr><th>행 i</th><th>수학 (j=0)</th><th>영어 (j=1)</th></tr></thead><tbody><tr><th>학생1 (0)</th><td>80</td><td>90</td></tr><tr><th>학생2 (1)</th><td>70</td><td>80</td></tr><tr><th>학생3 (2)</th><td>100</td><td>90</td></tr></tbody></table></div><p class="explain"><code>scores[1][0]</code>은 두 번째 학생의 수학 점수 70입니다. 바깥 for문은 학생을, 안쪽 for문은 과목을 순회합니다.</p></div><div class="example"><div class="codebar"><span>HTML 파일 · 기초 예제 · 이중 for문으로 각 점수 읽기</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>&lt;script&gt;
+  const scores = [
+    [80, 90],
+    [70, 80],
+    [100, 90]
+  ];
+
+  for (let i = 0; i &lt; scores.length; i++) {
+    for (let j = 0; j &lt; scores[i].length; j++) {
+      document.write(i, &quot; &quot;, j, &quot; &quot;, scores[i][j], &quot;&lt;br&gt;&quot;);
+    }
+  }
+&lt;/script&gt;</code></pre></div><div class="output"><strong>실행 결과</strong><div>0 0 80 / 0 1 90 / 1 0 70 / 1 1 80 / 2 0 100 / 2 1 90</div></div><p class="explain"><a href="#stats-4">종합 실습: 2차원 배열로 최대·최소·평균 계산 →</a></p></div></details></li><li id="day2-4" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">4</span><h3>함수의 개념과 필요성</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">함수는 반복 사용할 코드를 하나의 이름으로 묶습니다. 정의 후 호출하면 실행됩니다.</p><div class="example"><div class="codebar"><span>예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>function sayHello() {
+  console.log(&quot;안녕하세요&quot;);
+}
+sayHello();
+sayHello();</code></pre></div><div class="output"><strong>실행 결과</strong><div>안녕하세요 두 번 출력</div></div></div></details></li><li id="day2-5" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">5</span><h3>매개변수와 전달인자</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">매개변수(parameter)는 함수 정의의 변수, 전달인자(argument)는 호출할 때 넣는 실제 값입니다.</p><div class="example"><div class="codebar"><span>HTML 파일 · 예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>&lt;script&gt;
+  function gugudan(dan) {
+    for (let i = 1; i &lt;= 9; i++) {
+      document.write(dan + &quot; x &quot; + i + &quot; = &quot; + dan*i, &quot;&lt;br&gt;&quot;);
+    }
+  }
+  gugudan(5); // 5가 전달인자
+&lt;/script&gt;</code></pre></div><div class="output"><strong>실행 결과</strong><div>5단 출력</div></div></div></details></li><li id="day2-6" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">6</span><h3>반환값 (<code>return</code>)</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">return은 함수의 결과를 호출한 위치에 돌려줍니다. console.log는 출력만 하는 동작입니다.</p><div class="example"><div class="codebar"><span>예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>function average(a, b) {
+  return (a + b) / 2;
+}
+const result = average(80, 90);
+console.log(result);</code></pre></div><div class="output"><strong>실행 결과</strong><div>85</div></div></div></details></li><li id="day2-7" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">7</span><h3>지역변수와 전역변수</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">전역 변수는 넓은 범위에서, 지역 변수는 선언된 블록이나 함수 안에서 접근합니다.</p><div class="example"><div class="codebar"><span>예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>let score = 80;
+function test() {
+  let score = 100;
+  console.log(score);
+}
+test();
+console.log(score);</code></pre></div><div class="output"><strong>실행 결과</strong><div>100 / 80</div></div></div></details></li><li id="day2-8" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">8</span><h3>호이스팅</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">함수 선언은 선언문 앞에서도 호출할 수 있습니다. var는 선언 전 접근 시 undefined이고 let/const는 초기화 전 접근하면 ReferenceError가 발생합니다.</p><div class="example"><div class="codebar"><span>HTML 파일 · 예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>&lt;script&gt;
+  hello();
+  function hello() {
+    document.write(&quot;함수 실행&quot;, &quot;&lt;br&gt;&quot;);
+  }
+  document.write(value, &quot;&lt;br&gt;&quot;); // undefined
+  var value = 10;
+  try {
+    document.write(score, &quot;&lt;br&gt;&quot;);
+    let score = 20;
+  } catch (error) {
+    document.write(error.name, &quot;&lt;br&gt;&quot;);
+  }
+&lt;/script&gt;</code></pre></div><div class="output"><strong>실행 결과</strong><div>함수 실행 / undefined / ReferenceError</div></div></div></details></li><li id="day2-9" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">9</span><h3>화살표 함수</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">화살표 함수는 간결한 함수 표현 방식입니다. 자신의 this를 갖지 않으므로 객체 메서드에서는 주의하세요.</p><div class="example"><div class="codebar"><span>예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>const add = (a, b) =&gt; a + b;
+const scores = [80, 90, 70];
+const doubled = scores.map(x =&gt; x * 2);
+console.log(add(3, 5), doubled);</code></pre></div><div class="output"><strong>실행 결과</strong><div>8 [160, 180, 140]</div></div></div></details></li><li id="day2-10" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">10</span><h3>콜백 함수</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">콜백 함수는 다른 함수에 인자로 전달되어 필요할 때 호출되는 함수입니다. 동기 콜백과 비동기 콜백을 구분합니다.</p><div class="example"><div class="codebar"><span>예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>function calculate(a, b, callback) {
+  return callback(a, b);
+}
+console.log(calculate(3, 4, (a,b) =&gt; a+b));
+console.log(calculate(3, 4, (a,b) =&gt; a*b));</code></pre></div><div class="output"><strong>실행 결과</strong><div>7 / 12</div></div><div class="example"><div class="codebar"><span>HTML 파일 · 종합 실습 · 성적 계산</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>&lt;script&gt;
+  const scores = [80, 90, 70, 100];
+  let sum = 0;
+  let max = scores[0], min = scores[0];
+  for (const score of scores) {
+    sum += score;
+    if (score &gt; max) max = score;
+    if (score &lt; min) min = score;
+  }
+  document.write(max, &quot; &quot;, min, &quot; &quot;, sum / scores.length, &quot;&lt;br&gt;&quot;);
+&lt;/script&gt;</code></pre></div><div class="output"><strong>실행 결과</strong><div>100 70 85</div></div></div></details></li></ol><div class="practice"><strong>실습</strong>학생 성적의 최대값, 최소값, 평균값 구하기</div>
+</div></section><section class="day" id="day3"><div class="section-title"><span>DAY 3</span><h2>객체와 내장 객체</h2></div><div class="day-card"><ol class="topics"><li id="day3-1" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">1</span><h3>객체의 개념</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">객체는 이름이 붙은 속성과 기능(메서드)을 묶은 데이터입니다. 예를 들어 상품의 이름, 가격과 재고를 확인하는 기능입니다.</p><div class="example"><div class="codebar"><span>HTML 파일 · 예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>&lt;script&gt;
+  const product = {
+    name: &quot;로봇&quot;,
+    price: 25000,
+    quantity: 10,
+    stock() {
+      return this.name + &quot; 재고: &quot; + this.quantity;
+    }
+  };
+  document.write(product.name, &quot;&lt;br&gt;&quot;);
+  document.write(product[&quot;price&quot;], &quot;&lt;br&gt;&quot;);
+  document.write(product.stock(), &quot;&lt;br&gt;&quot;);
+&lt;/script&gt;</code></pre></div><div class="output"><strong>실행 결과</strong><div>로봇 / 25000 / 로봇 재고: 10</div></div></div></details></li><li id="day3-2" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">2</span><h3>원시 타입과 참조 타입</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">원시 값의 대입은 값 복사입니다. 객체를 대입하면 두 변수가 같은 객체를 참조합니다. spread 문법은 얕은 복사입니다.</p><div class="example"><div class="codebar"><span>예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>let a = 10;
+let b = a;
+b = 20;
+console.log(a, b);
+const dog = {name: &quot;로이&quot;};
+const same = dog;
+same.name = &quot;해피&quot;;
+const copy = {...dog};
+copy.name = &quot;강산&quot;;
+console.log(dog.name, copy.name);</code></pre></div><div class="output"><strong>실행 결과</strong><div>10 20 / 해피 강산</div></div></div></details></li><li id="day3-3" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">3</span><h3>사용자 정의 객체</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><ul><li>객체 리터럴</li><li>속성과 메서드</li><li><code>this</code></li><li>생성자 함수와 <code>new</code></li><li>프로토타입 기초</li><li>클래스 (<code>class</code>) 기초</li></ul><div class="lesson"><p class="explain">블로그의 반려동물 객체 예제를 바탕으로 리터럴, 빈 객체에 속성 추가, 생성자 함수, 프로토타입, class를 비교합니다. new를 호출할 때마다 별도의 인스턴스가 만들어집니다.</p><div class="example"><div class="codebar"><span>HTML 파일 · 예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>&lt;script&gt;
+  // 1. 객체 리터럴
+  const roi = {
+    name: &quot;로이&quot;, age: 15,
+    say() { return this.name + &quot; &quot; + this.age; }
+  };
+  document.write(roi.say(), &quot;&lt;br&gt;&quot;);
+
+  // 2. 빈 객체에 속성 추가
+  const pet = {};
+  pet.name = &quot;해피&quot;;
+  pet[&quot;age&quot;] = 3;
+  document.write(pet.name, &quot; &quot;, pet.age, &quot;&lt;br&gt;&quot;);
+
+  // 3. 생성자 함수 + 프로토타입
+  function Dog(name, age) {
+    this.name = name;
+    this.age = age;
+  }
+  Dog.prototype.say = function() {
+    return this.name + &quot; &quot; + this.age;
+  };
+  const d1 = new Dog(&quot;로이&quot;, 15);
+  const d2 = new Dog(&quot;해피&quot;, 3);
+  document.write(d1.say(), &quot; &quot;, d2.say(), &quot;&lt;br&gt;&quot;);
+  document.write(d1.say === d2.say, &quot;&lt;br&gt;&quot;); // 메서드 공유
+
+  // 4. class
+  class Cat {
+    constructor(name) { this.name = name; }
+    say() { return this.name + &quot; 야옹&quot;; }
+  }
+  document.write(new Cat(&quot;나비&quot;).say(), &quot;&lt;br&gt;&quot;);
+&lt;/script&gt;</code></pre></div><div class="output"><strong>실행 결과</strong><div>로이 15 / 해피 3 / 로이 15 해피 3 / true / 나비 야옹</div></div><div class="diagram"><strong>객체 리터럴 vs 생성자 함수</strong><div class="diagram-grid"><div><b>리터럴</b><p>roi → {name: 로이, age: 15}</p><small>객체 하나를 직접 정의</small></div><div><b>생성자 함수 Dog</b><p>d1 → {로이, 15}<br>d2 → {해피, 3}</p><small>new를 호출할 때마다 별도 객체 생성</small></div></div></div></div></details></li><li id="day3-4" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">4</span><h3>내장 객체</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><ul><li><code>Object</code>, <code>String</code>, <code>Number</code></li><li><code>Array</code> (<code>map</code>, <code>filter</code>, <code>forEach</code>)</li><li><code>Math</code>, <code>Date</code></li></ul><div class="lesson"><p class="explain">내장 객체는 JavaScript에서 기본 제공하는 기능입니다. String, Array, Math, Date, Object 등은 다양한 데이터를 처리할 때 활용합니다.</p><div class="example"><div class="codebar"><span>HTML 파일 · 예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>&lt;script&gt;
+  // Object, String, Number, Boolean, Function
+  document.write(JSON.stringify(Object.keys({name:&quot;로이&quot;, age:15})), &quot;&lt;br&gt;&quot;);
+  document.write(&quot; JavaScript &quot;.trim().toUpperCase(), &quot;&lt;br&gt;&quot;);
+  document.write(Number(&quot;100&quot;) + 20, &quot;&lt;br&gt;&quot;);
+  document.write(Boolean(0), &quot; &quot;, typeof function(){}, &quot;&lt;br&gt;&quot;);
+
+  // Array
+  const scores = [60, 80, 90];
+  document.write(JSON.stringify(scores.map(x =&gt; x + 5)), &quot;&lt;br&gt;&quot;);
+  document.write(JSON.stringify(scores.filter(x =&gt; x &gt;= 80)), &quot;&lt;br&gt;&quot;);
+  scores.forEach(x =&gt; document.write(x, &quot;&lt;br&gt;&quot;));
+
+  // Math: 1~6 사이 정수
+  document.write(Math.floor(Math.random() * 6) + 1, &quot;&lt;br&gt;&quot;);
+  document.write(Math.round(3.7), &quot; &quot;, Math.max(...scores), &quot;&lt;br&gt;&quot;);
+
+  // Date: getMonth()는 0부터 시작
+  const today = new Date();
+  document.write(today.getFullYear(), &quot; &quot;, today.getMonth() + 1, &quot; &quot;, today.getDate(), &quot;&lt;br&gt;&quot;);
+
+  // RegExp
+  document.write(/^\d+$/.test(&quot;123&quot;), &quot;&lt;br&gt;&quot;);
+&lt;/script&gt;</code></pre></div><div class="output"><strong>실행 결과</strong><div>키 배열, JAVASCRIPT, 120, false function, [65,85,95], [80,90], 60/80/90, 주사위 값, 4 90, 오늘 날짜, true</div></div></div></details></li><li id="day3-5" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">5</span><h3>JSON 객체</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><ul><li><code>JSON.stringify()</code></li><li><code>JSON.parse()</code></li></ul><div class="lesson"><p class="explain">JSON은 데이터를 교환하기 위한 문자열 형식입니다. JavaScript 객체와 다르며 키와 문자열에는 큰따옴표를 사용합니다.</p><div class="example"><div class="codebar"><span>예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>const student = {name:&quot;홍길동&quot;, score:90};
+const json = JSON.stringify(student);
+console.log(json, typeof json);
+const obj = JSON.parse(json);
+console.log(obj.name, typeof obj);</code></pre></div><div class="output"><strong>실행 결과</strong><div>{&quot;name&quot;:&quot;홍길동&quot;,&quot;score&quot;:90} string / 홍길동 object</div></div></div></details></li></ol><div class="practice"><strong>실습</strong>반려동물 객체, 상품 객체, 학생 객체 만들기</div>
+</div></section><section class="day" id="stats"><div class="section-title"><span>종합 실습</span><h2>최댓값 · 최솟값 · 평균</h2></div><div class="day-card"><div class="practice"><strong>학습 순서</strong>for문 → function → object → 다차원 배열 (동일한 숫자 데이터로 비교)</div><ol class="topics"><li id="stats-1" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">1</span><h3>for문으로 최댓값·최솟값·평균</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">비어 있지 않은 숫자 배열을 한 번 순회하여 가장 큰 값, 가장 작은 값, 합계를 구합니다.</p><div class="example"><div class="codebar"><span>HTML 파일 · 예제 1 · for문</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>&lt;script&gt;
+  const scores = [80, 90, 70, 100];
+  let max = scores[0];
+  let min = scores[0];
+  let sum = 0;
+
+  for (let i = 0; i &lt; scores.length; i++) {
+    if (scores[i] &gt; max) max = scores[i];
+    if (scores[i] &lt; min) min = scores[i];
+    sum += scores[i];
+  }
+  let avg = sum / scores.length;
+
+  document.write(&quot;최댓값:&quot;, &quot; &quot;, max, &quot;&lt;br&gt;&quot;);
+  document.write(&quot;최솟값:&quot;, &quot; &quot;, min, &quot;&lt;br&gt;&quot;);
+  document.write(&quot;평균:&quot;, &quot; &quot;, avg, &quot;&lt;br&gt;&quot;);
+&lt;/script&gt;</code></pre></div><div class="output"><strong>실행 결과</strong><div>최댓값: 100 / 최솟값: 70 / 평균: 85</div></div><div class="diagram"><strong>손으로 디버깅하기</strong><p class="explain">최댓값과 최솟값은 첫 번째 요소 80으로 시작하고, 합계는 0으로 시작합니다.</p><div class="table-scroll"><table class="trace-table"><thead><tr><th>i</th><th>scores[i]</th><th>max</th><th>min</th><th>sum</th></tr></thead><tbody><tr><td>초기</td><td>—</td><td>80</td><td>80</td><td>0</td></tr><tr><td>0</td><td>80</td><td>80</td><td>80</td><td>80</td></tr><tr><td>1</td><td>90</td><td>90</td><td>80</td><td>170</td></tr><tr><td>2</td><td>70</td><td>90</td><td>70</td><td>240</td></tr><tr><td>3</td><td>100</td><td>100</td><td>70</td><td>340</td></tr></tbody></table></div><p><b>평균 = 340 ÷ 4 = 85</b></p></div></div></details></li><li id="stats-2" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">2</span><h3>function으로 최댓값·최솟값·평균</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">앞에서 작성한 반복문을 세 개의 함수로 분리합니다. 배열을 매개변수로 받아 결과를 return합니다.</p><div class="example"><div class="codebar"><span>HTML 파일 · 예제 2 · function</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>&lt;script&gt;
+  function getMax(arr) {
+    let max = arr[0];
+    for (let i = 1; i &lt; arr.length; i++) {
+      if (arr[i] &gt; max) max = arr[i];
+    }
+    return max;
+  }
+
+  function getMin(arr) {
+    let min = arr[0];
+    for (let i = 1; i &lt; arr.length; i++) {
+      if (arr[i] &lt; min) min = arr[i];
+    }
+    return min;
+  }
+
+  function getAvg(arr) {
+    let sum = 0;
+    for (let i = 0; i &lt; arr.length; i++) {
+      sum += arr[i];
+    }
+    return sum / arr.length;
+  }
+
+  const scores = [80, 90, 70, 100];
+  document.write(&quot;최댓값:&quot;, &quot; &quot;, getMax(scores), &quot;&lt;br&gt;&quot;);
+  document.write(&quot;최솟값:&quot;, &quot; &quot;, getMin(scores), &quot;&lt;br&gt;&quot;);
+  document.write(&quot;평균:&quot;, &quot; &quot;, getAvg(scores), &quot;&lt;br&gt;&quot;);
+&lt;/script&gt;</code></pre></div><div class="output"><strong>실행 결과</strong><div>최댓값: 100 / 최솟값: 70 / 평균: 85</div></div></div></details></li><li id="stats-3" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">3</span><h3>object로 최댓값·최솟값·평균</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">성적 배열과 계산 함수를 하나의 사용자 정의 객체에 넣습니다. this.scores는 현재 객체의 scores 속성을 가리킵니다.</p><div class="example"><div class="codebar"><span>HTML 파일 · 예제 3 · object</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>&lt;script&gt;
+  const student = {
+    scores: [80, 90, 70, 100],
+
+    getMax: function() {
+      let max = this.scores[0];
+      for (let i = 1; i &lt; this.scores.length; i++) {
+        if (this.scores[i] &gt; max) max = this.scores[i];
+      }
+      return max;
+    },
+
+    getMin: function() {
+      let min = this.scores[0];
+      for (let i = 1; i &lt; this.scores.length; i++) {
+        if (this.scores[i] &lt; min) min = this.scores[i];
+      }
+      return min;
+    },
+
+    getAvg: function() {
+      let sum = 0;
+      for (let i = 0; i &lt; this.scores.length; i++) {
+        sum += this.scores[i];
+      }
+      return sum / this.scores.length;
+    }
+  };
+
+  document.write(&quot;최댓값:&quot;, &quot; &quot;, student.getMax(), &quot;&lt;br&gt;&quot;);
+  document.write(&quot;최솟값:&quot;, &quot; &quot;, student.getMin(), &quot;&lt;br&gt;&quot;);
+  document.write(&quot;평균:&quot;, &quot; &quot;, student.getAvg(), &quot;&lt;br&gt;&quot;);
+&lt;/script&gt;</code></pre></div><div class="output"><strong>실행 결과</strong><div>최댓값: 100 / 최솟값: 70 / 평균: 85</div></div></div></details></li><li id="stats-4" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">4</span><h3>다차원 배열 성적 처리</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">2차원 배열을 이중 for문으로 순회하여 전체 학생의 점수 및 학생별 평균을 계산합니다. 각 배열에는 숫자 점수가 하나 이상 들어 있다고 가정합니다.</p><div class="diagram"><strong>2차원 배열의 행과 열</strong><div class="table-scroll"><table class="trace-table"><thead><tr><th>행 i</th><th>수학 (j=0)</th><th>영어 (j=1)</th></tr></thead><tbody><tr><th>학생1 (0)</th><td>80</td><td>90</td></tr><tr><th>학생2 (1)</th><td>70</td><td>80</td></tr><tr><th>학생3 (2)</th><td>100</td><td>90</td></tr></tbody></table></div><p class="explain"><code>scores[1][0]</code>은 두 번째 학생의 수학 점수 70입니다. 바깥 for문은 학생을, 안쪽 for문은 과목을 순회합니다.</p></div><div class="example"><div class="codebar"><span>HTML 파일 · 예제 4 · 다차원 배열 전체 점수 계산</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>&lt;script&gt;
+  const scores = [
+    [80, 90],  // 학생1: 수학, 영어
+    [70, 80],  // 학생2: 수학, 영어
+    [100, 90]  // 학생3: 수학, 영어
+  ];
+
+  let max = scores[0][0];
+  let min = scores[0][0];
+  let sum = 0;
+  let count = 0;
+
+  for (let i = 0; i &lt; scores.length; i++) {
+    for (let j = 0; j &lt; scores[i].length; j++) {
+      let score = scores[i][j];
+      if (score &gt; max) max = score;
+      if (score &lt; min) min = score;
+      sum += score;
+      count++;
+    }
+  }
+
+  document.write(&quot;최댓값:&quot;, &quot; &quot;, max, &quot;&lt;br&gt;&quot;);
+  document.write(&quot;최솟값:&quot;, &quot; &quot;, min, &quot;&lt;br&gt;&quot;);
+  document.write(&quot;평균:&quot;, &quot; &quot;, sum / count, &quot;&lt;br&gt;&quot;);
+&lt;/script&gt;</code></pre></div><div class="output"><strong>실행 결과</strong><div>최댓값: 100 / 최솟값: 70 / 평균: 85</div></div><div class="example"><div class="codebar"><span>HTML 파일 · 추가 예제 · 학생별 평균</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>&lt;script&gt;
+  const scores = [
+    [80, 90],
+    [70, 80],
+    [100, 90]
+  ];
+
+  for (let i = 0; i &lt; scores.length; i++) {
+    let sum = 0;
+    for (let j = 0; j &lt; scores[i].length; j++) {
+      sum += scores[i][j];
+    }
+    document.write(&quot;학생&quot; + (i + 1), &quot; &quot;, sum / scores[i].length, &quot;&lt;br&gt;&quot;);
+  }
+&lt;/script&gt;</code></pre></div><div class="output"><strong>실행 결과</strong><div>학생1 85 / 학생2 75 / 학생3 95</div></div></div></details></li></ol><div class="practice"><strong>연습 문제</strong>점수를 [100, 50, 80, 90]으로 바꿔서 세 가지 방법으로 같은 결과가 나오는지 확인하세요. 다차원 배열의 과목을 세 개로 늘려 보세요.</div></div></section><section class="day" id="day4"><div class="section-title"><span>DAY 4</span><h2>BOM, DOM과 이벤트</h2></div><div class="day-card"><ol class="topics"><li id="day4-1" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">1</span><h3>BOM의 개념과 구조</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><ul><li><code>window</code>, <code>location</code>, <code>history</code>, <code>navigator</code></li><li><code>setTimeout()</code>, <code>setInterval()</code></li></ul><div class="lesson"><p class="explain">BOM은 브라우저 창과 환경을 제어하는 기능을 뜻합니다. window, location, screen, history, navigator를 사용하며 타이머도 활용합니다. document는 현재 HTML 문서 전체를 나타내는 DOM 객체입니다.</p><div class="example"><div class="codebar"><span>예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>console.log(window.innerWidth);
+console.log(location.href);
+console.log(screen.width, screen.height);
+console.log(history.length);
+console.log(navigator.language);
+
+// 한 번만 실행
+setTimeout(() =&gt; console.log(&quot;3초 경과&quot;), 3000);
+
+// 일정 간격 실행, 3번 후 종료
+let count = 0;
+const timer = setInterval(() =&gt; {
+  console.log(++count);
+  if (count === 3) clearInterval(timer);
+}, 1000);</code></pre></div><div class="output"><strong>실행 결과</strong><div>브라우저의 실제 정보와 1초마다 1, 2, 3, 약 3초 후 메시지 출력</div></div></div></details></li><li id="day4-2" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">2</span><h3>DOM의 개념과 트리 구조</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">DOM은 HTML 문서를 노드와 트리 형태로 표현합니다. document를 통해 요소를 찾고 내용을 변경할 수 있습니다.</p><div class="example"><div class="codebar"><span>예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>&lt;!-- HTML 파일로 저장하여 브라우저에서 실행 --&gt;
+&lt;h1&gt;선호하는 음식&lt;/h1&gt;
+&lt;ul id=&quot;food&quot;&gt;
+  &lt;li&gt;김치&lt;/li&gt;
+  &lt;li&gt;피자&lt;/li&gt;
+&lt;/ul&gt;
+&lt;script&gt;
+  const food = document.getElementById(&quot;food&quot;);
+  console.log(food.children.length);
+  console.log(food.firstElementChild.textContent);
+&lt;/script&gt;</code></pre></div><div class="output"><strong>실행 결과</strong><div>2 / 김치</div></div><div class="diagram"><strong>DOM 트리 구조</strong><pre>document
+└─ html
+   ├─ head
+   └─ body
+      ├─ h1
+      │  └─ 선호하는 음식
+      └─ ul#food
+         ├─ li → 김치
+         └─ li → 피자</pre></div></div></details></li><li id="day4-3" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">3</span><h3>HTML 요소 선택 (<code>getElementById()</code>, <code>querySelector()</code>, <code>querySelectorAll()</code>)</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">id, CSS 선택자를 사용해 요소를 선택합니다. querySelector는 첫 항목, querySelectorAll은 일치하는 모든 요소를 반환합니다.</p><div class="example"><div class="codebar"><span>예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>&lt;h2 id=&quot;title&quot;&gt;JavaScript&lt;/h2&gt;
+&lt;p class=&quot;item&quot;&gt;내용1&lt;/p&gt;
+&lt;p class=&quot;item&quot;&gt;내용2&lt;/p&gt;
+&lt;script&gt;
+  console.log(document.getElementById(&quot;title&quot;).textContent);
+  console.log(document.querySelector(&quot;.item&quot;).textContent);
+  console.log(document.querySelectorAll(&quot;.item&quot;).length);
+&lt;/script&gt;</code></pre></div><div class="output"><strong>실행 결과</strong><div>JavaScript / 내용1 / 2</div></div></div></details></li><li id="day4-4" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">4</span><h3>HTML 요소의 내용 및 스타일 변경</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">선택한 요소의 textContent, style, classList를 바꾸면 화면이 변경됩니다. 사용자 입력은 innerHTML 대신 textContent로 표시하세요.</p><div class="example"><div class="codebar"><span>예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>&lt;h1 id=&quot;title&quot;&gt;선택자&lt;/h1&gt;
+&lt;script&gt;
+  const title = document.getElementById(&quot;title&quot;);
+  title.textContent = &quot;DOM 변경 성공&quot;;
+  title.style.color = &quot;green&quot;;
+  title.style.fontSize = &quot;28px&quot;;
+&lt;/script&gt;</code></pre></div><div class="output"><strong>실행 결과</strong><div>녹색 글씨로 DOM 변경 성공 표시</div></div></div></details></li><li id="day4-5" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">5</span><h3>HTML 요소 생성 및 삭제</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">HTML 요소를 새로 만들 때 <code>createElement()</code>, 글자를 넣을 때 <code>textContent</code>, 화면에 추가할 때 <code>appendChild()</code>, 삭제할 때 <code>remove()</code>를 사용합니다.</p><div class="example"><div class="codebar"><span>예제 1 · 요소 생성 및 추가</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>&lt;ul id=&quot;list&quot;&gt;&lt;/ul&gt;
+&lt;script&gt;
+  const li = document.createElement(&quot;li&quot;);
+  li.textContent = &quot;사과&quot;;
+  document.querySelector(&quot;#list&quot;).appendChild(li);
+&lt;/script&gt;</code></pre></div><div class="output"><strong>실행 결과</strong><div>목록에 사과가 추가됩니다.</div></div><div class="example"><div class="codebar"><span>예제 2 · 요소 삭제</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>&lt;ul&gt;
+  &lt;li id=&quot;apple&quot;&gt;사과&lt;/li&gt;
+  &lt;li&gt;바나나&lt;/li&gt;
+&lt;/ul&gt;
+&lt;script&gt;
+  document.querySelector(&quot;#apple&quot;).remove();
+&lt;/script&gt;</code></pre></div><div class="output"><strong>실행 결과</strong><div>사과가 삭제되고 바나나만 남습니다.</div></div><div class="example"><div class="codebar"><span>예제 3 · 버튼으로 추가/삭제</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>&lt;button id=&quot;add&quot;&gt;추가&lt;/button&gt;
+&lt;button id=&quot;remove&quot;&gt;삭제&lt;/button&gt;
+&lt;ul id=&quot;list&quot;&gt;&lt;/ul&gt;
+&lt;script&gt;
+  const list = document.querySelector(&quot;#list&quot;);
+
+  document.querySelector(&quot;#add&quot;).onclick = function() {
+    const li = document.createElement(&quot;li&quot;);
+    li.textContent = &quot;새 항목&quot;;
+    list.appendChild(li);
+  };
+
+  document.querySelector(&quot;#remove&quot;).onclick = function() {
+    if (list.lastElementChild) {
+      list.lastElementChild.remove();
+    }
+  };
+&lt;/script&gt;</code></pre></div><div class="output"><strong>실행 결과</strong><div>추가 버튼은 목록을 추가하고 삭제 버튼은 마지막 항목을 제거합니다.</div></div><div class="live" id="element-demo"><h4>직접 실행</h4><button id="element-add" type="button">추가</button><button id="element-remove" type="button">삭제</button><ul id="element-list"><li>사과</li><li>바나나</li></ul><p id="element-status" aria-live="polite">현재 2개 항목</p></div></div></details></li><li id="day4-6" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">6</span><h3>이벤트와 이벤트 핸들러</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">이벤트는 클릭, 입력, 키보드 등 브라우저에서 발생하는 동작입니다. 핸들러는 이벤트가 발생할 때 실행할 함수입니다.</p><div class="example"><div class="codebar"><span>예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>&lt;button id=&quot;btn&quot;&gt;클릭&lt;/button&gt;
+&lt;p id=&quot;message&quot;&gt;&lt;/p&gt;
+&lt;script&gt;
+  const btn = document.querySelector(&quot;#btn&quot;);
+  btn.onclick = function() {
+    document.querySelector(&quot;#message&quot;).textContent = &quot;클릭했습니다!&quot;;
+  };
+&lt;/script&gt;</code></pre></div><div class="output"><strong>실행 결과</strong><div>버튼을 누르면 클릭했습니다! 표시</div></div></div></details></li><li id="day4-7" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">7</span><h3>이벤트 리스너 (<code>addEventListener()</code>)</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">addEventListener로 이벤트와 함수를 연결합니다. removeEventListener에는 등록에 사용한 동일한 함수 참조가 필요합니다.</p><div class="example"><div class="codebar"><span>예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>&lt;button id=&quot;color&quot;&gt;배경색 변경&lt;/button&gt;
+&lt;button id=&quot;stop&quot;&gt;이벤트 제거&lt;/button&gt;
+&lt;script&gt;
+  const btn = document.querySelector(&quot;#color&quot;);
+  const colors = [&quot;pink&quot;, &quot;skyblue&quot;, &quot;lightgreen&quot;];
+  function changeColor() {
+    const i = Math.floor(Math.random() * colors.length);
+    document.body.style.backgroundColor = colors[i];
+  }
+  btn.addEventListener(&quot;click&quot;, changeColor);
+  document.querySelector(&quot;#stop&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+    btn.removeEventListener(&quot;click&quot;, changeColor);
+  });
+&lt;/script&gt;</code></pre></div><div class="output"><strong>실행 결과</strong><div>버튼 클릭 시 임의의 배경색 변경, 이벤트 제거 후에는 바뀌지 않음</div></div><div class="live" id="color-demo"><h4>직접 실행 · DOM과 이벤트</h4><p id="color-text">클릭할 때마다 이 영역의 배경색이 변경됩니다.</p><button id="color-change" type="button">색상 변경</button><button id="color-stop" type="button">이벤트 제거</button><button id="color-reset" type="button">다시 시작</button></div></div></details></li><li id="day4-8" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">8</span><h3>폼 데이터 처리</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">form의 submit 이벤트에서 preventDefault로 기본 제출 동작을 막고 입력값을 검증합니다.</p><div class="example"><div class="codebar"><span>예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>&lt;form id=&quot;form&quot;&gt;
+  &lt;input id=&quot;name&quot; placeholder=&quot;이름&quot;&gt;
+  &lt;button&gt;등록&lt;/button&gt;
+&lt;/form&gt;
+&lt;p id=&quot;result&quot;&gt;&lt;/p&gt;
+&lt;script&gt;
+  document.querySelector(&quot;#form&quot;).addEventListener(&quot;submit&quot;, e =&gt; {
+    e.preventDefault();
+    const name = document.querySelector(&quot;#name&quot;).value.trim();
+    document.querySelector(&quot;#result&quot;).textContent =
+      name ? name + &quot;님 등록 완료&quot; : &quot;이름을 입력하세요.&quot;;
+  });
+&lt;/script&gt;</code></pre></div><div class="output"><strong>실행 결과</strong><div>홍길동 입력 → 홍길동님 등록 완료 / 빈값 → 안내 메시지</div></div></div></details></li></ol><div class="practice"><strong>실습</strong>랜덤 배경색, 이미지 배너, 할 일 목록</div>
+</div></section><section class="day" id="day5"><div class="section-title"><span>DAY 5</span><h2>비동기 통신과 AI 웹서비스</h2></div><div class="day-card"><ol class="topics"><li id="day5-1" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">1</span><h3>동기 방식과 비동기 방식</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">동기는 앞 작업이 완료된 뒤 다음 작업을 처리하는 흐름입니다. 비동기 작업은 완료될 때까지 다른 작업을 진행할 수 있습니다.</p><div class="example"><div class="codebar"><span>예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>console.log(&quot;시작&quot;);
+setTimeout(() =&gt; console.log(&quot;비동기 작업&quot;), 1000);
+console.log(&quot;끝&quot;);</code></pre></div><div class="output"><strong>실행 결과</strong><div>시작 → 끝 → 약 1초 후 비동기 작업</div></div></div></details></li><li id="day5-2" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">2</span><h3>콜백 함수와 비동기 처리</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">비동기 콜백은 작업이 완료된 뒤 호출되는 함수입니다. 타이머는 대표적인 예입니다.</p><div class="example"><div class="codebar"><span>예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>function getData(callback) {
+  setTimeout(() =&gt; callback(&quot;데이터 수신 완료&quot;), 1000);
+}
+getData(result =&gt; console.log(result));
+console.log(&quot;데이터 요청 중&quot;);</code></pre></div><div class="output"><strong>실행 결과</strong><div>데이터 요청 중 → 약 1초 후 데이터 수신 완료</div></div></div></details></li><li id="day5-3" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">3</span><h3>Promise</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">Promise는 비동기 작업의 성공 또는 실패 결과를 나타냅니다. then, catch, finally로 후속 처리를 연결합니다.</p><div class="example"><div class="codebar"><span>예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>const task = new Promise((resolve, reject) =&gt; {
+  setTimeout(() =&gt; resolve(&quot;성공&quot;), 1000);
+});
+task.then(result =&gt; console.log(result))
+    .catch(error =&gt; console.log(error.message))
+    .finally(() =&gt; console.log(&quot;완료&quot;));</code></pre></div><div class="output"><strong>실행 결과</strong><div>약 1초 후 성공 → 완료</div></div></div></details></li><li id="day5-4" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">4</span><h3><code>async</code> / <code>await</code></h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">async 함수는 Promise를 반환합니다. await는 해당 async 함수 안에서 Promise의 결과를 기다립니다. 실패는 try/catch로 처리할 수 있습니다.</p><div class="example"><div class="codebar"><span>예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>function getData() {
+  return new Promise(resolve =&gt; {
+    setTimeout(() =&gt; resolve(&quot;AI 응답&quot;), 1000);
+  });
+}
+async function run() {
+  try {
+    const result = await getData();
+    console.log(result);
+  } catch (error) {
+    console.error(error.message);
+  }
+}
+run();</code></pre></div><div class="output"><strong>실행 결과</strong><div>약 1초 후 AI 응답 (모의 데이터)</div></div></div></details></li><li id="day5-5" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">5</span><h3>HTTP 요청과 응답</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">HTTP 통신은 클라이언트가 요청을 보내면 서버가 상태 코드와 데이터를 응답하는 구조입니다. GET은 조회, POST는 데이터 전송 또는 생성에 자주 사용합니다.</p><div class="example"><div class="codebar"><span>예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>// 요청의 예: GET /products
+// 응답의 예: 200 OK
+const response = {
+  status: 200,
+  data: [{id: 1, name: &quot;상품&quot;}]
+};
+console.log(response.status, response.data[0].name);</code></pre></div><div class="output"><strong>실행 결과</strong><div>200 상품 (HTTP 응답 구조를 흉내 낸 예제)</div></div></div></details></li><li id="day5-6" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">6</span><h3>Fetch API</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><ul><li>GET 요청</li><li>POST 요청</li><li>JSON 데이터 송수신</li><li>통신 예외처리</li></ul><div class="lesson"><p class="explain">fetch는 HTTP 요청을 보냅니다. 네트워크 오류뿐 아니라 404, 500 등의 HTTP 오류도 response.ok를 확인해 직접 처리해야 합니다.</p><div class="example"><div class="codebar"><span>예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>async function loadPost() {
+  try {
+    const response = await fetch(
+      &quot;https://jsonplaceholder.typicode.com/posts/1&quot;
+    );
+    if (!response.ok) {
+      throw new Error(&quot;HTTP &quot; + response.status);
+    }
+    const post = await response.json();
+    console.log(post.title);
+  } catch (error) {
+    console.error(&quot;요청 실패:&quot;, error.message);
+  }
+}
+loadPost();</code></pre></div><div class="output"><strong>실행 결과</strong><div>인터넷 연결 시 게시글 제목, 실패 시 오류 메시지</div></div></div></details></li><li id="day5-7" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">7</span><h3>Open API 활용</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">공개 API의 응답 JSON을 배열·객체로 처리합니다. 호출 조건, 인증, CORS를 확인해야 합니다. POST 예제는 테스트 API이며 실제 저장을 하지 않습니다.</p><div class="example"><div class="codebar"><span>예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>async function sendPost() {
+  try {
+    const response = await fetch(
+      &quot;https://jsonplaceholder.typicode.com/posts&quot;,
+      {
+        method: &quot;POST&quot;,
+        headers: {&quot;Content-Type&quot;: &quot;application/json&quot;},
+        body: JSON.stringify({title:&quot;AI 수업&quot;, body:&quot;안녕하세요&quot;, userId:1})
+      }
+    );
+    if (!response.ok) throw new Error(&quot;HTTP &quot; + response.status);
+    console.log(await response.json());
+  } catch (err) {
+    console.error(err.message);
+  }
+}
+sendPost();</code></pre></div><div class="output"><strong>실행 결과</strong><div>인터넷 연결 시 테스트 API의 응답 JSON 표시</div></div></div></details></li><li id="day5-8" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">8</span><h3>FastAPI와 JavaScript 연동</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">최종 실습: JavaScript 화면과 FastAPI를 연결합니다. 먼저 AI 호출 대신 입력을 그대로 반환하는 서버로 통신을 확인합니다. 아래 두 파일을 같은 폴더에 저장한 뒤 실행하세요.</p><div class="example"><div class="codebar"><span>예제 코드</span><button type="button" class="copy-code">코드 복사</button></div><pre><code># main.py
+from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class Message(BaseModel):
+    message: str
+
+@app.get(&quot;/&quot;)
+def index():
+    return FileResponse(&quot;chat.html&quot;)
+
+@app.post(&quot;/chat&quot;)
+def chat(data: Message):
+    return {&quot;answer&quot;: &quot;입력: &quot; + data.message}
+
+# 설치: pip install fastapi uvicorn
+# 실행: uvicorn main:app --reload
+# 접속: http://127.0.0.1:8000/</code></pre></div><div class="output"><strong>실행 결과</strong><div>서버 실행 후 chat.html에서 입력하면 서버 응답이 표시됩니다. 실제 LLM 연결은 다음 단계입니다.</div></div><div class="example"><div class="codebar"><span>chat.html</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;title&gt;AI 채팅 실습&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+  &lt;form id=&quot;chat-form&quot;&gt;
+    &lt;input id=&quot;message&quot; required placeholder=&quot;메시지&quot;&gt;
+    &lt;button type=&quot;submit&quot;&gt;전송&lt;/button&gt;
+  &lt;/form&gt;
+  &lt;p id=&quot;answer&quot;&gt;&lt;/p&gt;
+  &lt;script&gt;
+    document.querySelector(&quot;#chat-form&quot;).addEventListener(&quot;submit&quot;, async e =&gt; {
+      e.preventDefault();
+      const message = document.querySelector(&quot;#message&quot;).value.trim();
+      const answer = document.querySelector(&quot;#answer&quot;);
+      if (!message) return;
+      answer.textContent = &quot;처리 중...&quot;;
+      try {
+        const response = await fetch(&quot;/chat&quot;, {
+          method: &quot;POST&quot;,
+          headers: {&quot;Content-Type&quot;: &quot;application/json&quot;},
+          body: JSON.stringify({message})
+        });
+        if (!response.ok) throw new Error(&quot;HTTP &quot; + response.status);
+        const data = await response.json();
+        answer.textContent = data.answer;
+      } catch (error) {
+        answer.textContent = &quot;오류: &quot; + error.message;
+      }
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div><div class="output"><strong>실행 결과</strong><div>안녕하세요 입력 → 입력: 안녕하세요</div></div><p class="explain">실제 생성형 AI 서비스로 확장할 때는 모델 API 키를 브라우저 코드에 넣지 않고 FastAPI 서버의 환경변수로 관리합니다.</p></div></details></li></ol><div class="practice"><strong>종합 실습</strong>AI 챗봇 웹서비스 구현 (AI API 호출은 FastAPI 서버에서 처리)</div>
+
+</div></section><section class="day" id="es6"><div class="section-title"><span>마지막 섹션</span><h2>React 전에 필요한 ES6+ 문법</h2></div><div class="day-card"><div class="practice"><strong>학습 목표</strong>첨부 ES6.zip의 예제를 바탕으로 React에서 자주 쓰는 자바스크립트 문법을 짧게 복습합니다.</div><ol class="topics"><li id="es6-1" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">1</span><h3>let · const</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">변하는 값은 let, 재할당하지 않는 값은 const로 선언합니다. const로 선언한 배열과 객체의 내부 값은 변경될 수 있습니다.</p><div class="example"><div class="codebar"><span>짧은 예제 · Console</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>let score = 80;
+score = 90;
+const name = &quot;로이&quot;;
+console.log(name, score);</code></pre></div><div class="output"><strong>실행 결과</strong><div>로이 90</div></div></div></details></li><li id="es6-2" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">2</span><h3>화살표 함수</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">function 표현식을 간결하게 씁니다. 한 줄 표현식의 결과는 return 없이 반환할 수 있습니다. React 컴포넌트와 이벤트 콜백에 자주 사용합니다.</p><div class="example"><div class="codebar"><span>짧은 예제 · Console</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>function add(a, b) {
+  return a + b;
+}
+const add2 = (a, b) =&gt; a + b;
+console.log(add(3, 4), add2(3, 4));</code></pre></div><div class="output"><strong>실행 결과</strong><div>7 7</div></div></div></details></li><li id="es6-3" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">3</span><h3>템플릿 리터럴 (백틱)</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">백틱과 ${}를 사용하면 문자열 사이에 변수나 식을 넣을 수 있습니다.</p><div class="example"><div class="codebar"><span>짧은 예제 · Console</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>const name = &quot;로이&quot;;
+const age = 15;
+console.log(`이름은 ${name}, 나이는 ${age}살`);</code></pre></div><div class="output"><strong>실행 결과</strong><div>이름은 로이, 나이는 15살</div></div></div></details></li><li id="es6-4" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">4</span><h3>map · filter</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">map은 요소를 변환한 새 배열, filter는 조건에 맞는 요소만 담은 새 배열을 만듭니다. React에서 목록을 렌더링하거나 데이터를 선별할 때 자주 씁니다. (map/filter 자체는 ES5부터 제공됩니다.)</p><div class="example"><div class="codebar"><span>짧은 예제 · Console</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>const students = [
+  {name: &quot;홍길동&quot;, score: 90},
+  {name: &quot;김영희&quot;, score: 70}
+];
+console.log(students.map(s =&gt; s.name));
+console.log(students.filter(s =&gt; s.score &gt;= 80));</code></pre></div><div class="output"><strong>실행 결과</strong><div>[&quot;홍길동&quot;, &quot;김영희&quot;] / [{name: &quot;홍길동&quot;, score: 90}]</div></div></div></details></li><li id="es6-5" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">5</span><h3>구조 분해 할당 (Destructuring)</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">배열은 순서, 객체는 속성명으로 원하는 값을 꺼냅니다. React의 useState 반환값과 props를 이해하는 데 필요합니다.</p><div class="example"><div class="codebar"><span>짧은 예제 · Console</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>const fruits = [&quot;사과&quot;, &quot;바나나&quot;];
+const [first, second] = fruits;
+const dog = {name: &quot;로이&quot;, age: 15};
+const {name, age} = dog;
+console.log(first, second, name, age);</code></pre></div><div class="output"><strong>실행 결과</strong><div>사과 바나나 로이 15</div></div></div></details></li><li id="es6-6" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">6</span><h3>Spread · Rest (...)</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">배열을 펼쳐 새 배열에 담거나, 남은 값을 모을 수 있습니다. 객체 spread는 ES2018 문법이며 React 상태의 얕은 복사에 자주 사용합니다.</p><div class="example"><div class="codebar"><span>짧은 예제 · Console</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>const fruits = [&quot;사과&quot;, &quot;바나나&quot;];
+const newFruits = [...fruits, &quot;포도&quot;];
+const [first, ...rest] = newFruits;
+const dog = {name: &quot;로이&quot;, age: 15};
+const updated = {...dog, age: 16};
+console.log(newFruits, first, rest, updated);</code></pre></div><div class="output"><strong>실행 결과</strong><div>[&quot;사과&quot;, &quot;바나나&quot;, &quot;포도&quot;], 사과, [&quot;바나나&quot;, &quot;포도&quot;], {name: &quot;로이&quot;, age: 16}</div></div></div></details></li><li id="es6-7" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">7</span><h3>삼항 연산자</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">조건 ? 참일 때 값 : 거짓일 때 값. React에서 조건에 따라 다른 내용을 보여줄 때 사용합니다. (삼항 연산자는 ES6 이전부터 존재합니다.)</p><div class="example"><div class="codebar"><span>짧은 예제 · Console</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>const score = 85;
+const result = score &gt;= 80 ? &quot;합격&quot; : &quot;불합격&quot;;
+console.log(result);</code></pre></div><div class="output"><strong>실행 결과</strong><div>합격</div></div></div></details></li><li id="es6-8" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">8</span><h3>class · constructor</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">class는 객체를 생성하는 문법입니다. constructor는 new로 객체를 생성할 때 호출됩니다. 요즘 React에서는 함수형 컴포넌트를 주로 쓰므로 클래스는 기초만 확인합니다.</p><div class="example"><div class="codebar"><span>짧은 예제 · Console</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>class Car {
+  constructor(name) {
+    this.brand = name;
+  }
+}
+const car = new Car(&quot;Ford&quot;);
+console.log(car.brand);</code></pre></div><div class="output"><strong>실행 결과</strong><div>Ford</div></div></div></details></li><li id="es6-9" class="topic"><details class="lesson-details"><summary><div class="topic-heading"><span class="topic-no">9</span><h3>모듈 (export · import)</h3></div><span class="expand-label"><span class="closed-label">소스 보기</span><span class="open-label">접기</span></span></summary><div class="lesson"><p class="explain">모듈은 파일을 나누어 작성하고 필요한 값이나 함수를 가져오는 방식입니다. 아래 두 파일을 같은 폴더에 저장하고 VS Code Live Server로 index.html을 실행하세요.</p><div class="example"><div class="codebar"><span>person.js</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>export const name = &quot;로이&quot;;
+export const age = 15;</code></pre></div><div class="output"><strong>실행 결과</strong><div>다른 파일에서 name과 age를 가져올 수 있습니다.</div></div><div class="example"><div class="codebar"><span>index.html</span><button type="button" class="copy-code">코드 복사</button></div><pre><code>&lt;script type=&quot;module&quot;&gt;
+  import {name, age} from &quot;./person.js&quot;;
+  console.log(name, age);
+&lt;/script&gt;</code></pre></div><div class="output"><strong>실행 결과</strong><div>로이 15 (개발자 도구 콘솔)</div></div></div></details></li></ol><div class="practice"><strong>종합 연습</strong>학생 객체 배열에서 map으로 이름만 뽑고, filter로 80점 이상을 선별해 보세요.</div></div></section><footer>참고 자료: 공룡(ysboo2) 자바스크립트 수업 순서 및 구구단 예외처리, 사용자 정의 객체, DOM, BOM, 내장 객체 게시물. ES6+ 섹션은 제공된 ES6.zip을 바탕으로 간결하게 재구성했습니다.</footer></main><script>
+const sidebar=document.querySelector('.sidebar'),toggle=document.querySelector('#menu-toggle');
+toggle.addEventListener('click',()=>{const open=sidebar.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'닫기':'목차 열기';});
+sidebar.addEventListener('click',e=>{if(e.target.closest('a')&&sidebar.classList.contains('open')){sidebar.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='목차 열기';}});
+const topics=[...document.querySelectorAll('.topic')],links=[...document.querySelectorAll('.topic-link')],steps=[...document.querySelectorAll('.step')];
+function update(){let current=topics[0];const threshold=window.innerWidth<=700?110:95;for(const topic of topics){if(topic.getBoundingClientRect().top<=threshold)current=topic;else break;}links.forEach(a=>{const on=a.hash==='#'+current.id;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});const day=current.closest('.day').id;steps.forEach(a=>a.classList.toggle('active',a.hash==='#'+day));}
+let frame=0;window.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(()=>{update();frame=0;});},{passive:true});window.addEventListener('hashchange',update);window.addEventListener('resize',update);update();
+
+document.querySelectorAll('.copy-code').forEach(btn=>btn.addEventListener('click',async()=>{
+ const value=btn.closest('.example').querySelector('code').textContent;
+ try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);}else{const area=document.createElement('textarea');area.value=value;document.body.append(area);area.select();const ok=document.execCommand('copy');area.remove();if(!ok)throw Error('copy');}btn.textContent='복사 완료';}
+ catch{btn.textContent='직접 선택하여 복사';}
+ setTimeout(()=>btn.textContent='코드 복사',1500);
+}));
+document.querySelector('#dan-form').addEventListener('submit',e=>{
+ e.preventDefault();const input=document.querySelector('#dan-input').value;
+ const dan=Number(input), out=document.querySelector('#dan-output');
+ if(!input.trim()||!Number.isInteger(dan)||dan<2||dan>9){out.textContent='2~9 사이 정수만 입력하세요.';return;}
+ out.textContent=Array.from({length:9},(_,i)=>dan+' x '+(i+1)+' = '+dan*(i+1)).join('\n');
+});
+const colorDemo=document.querySelector('#color-demo'), change=document.querySelector('#color-change');
+const palette=['#f9d9e1','#d9ebfd','#d8f1d8'];let last=-1;
+function changeDemo(){last=(last+1)%palette.length;colorDemo.style.backgroundColor=palette[last];}
+change.addEventListener('click',changeDemo);
+document.querySelector('#color-stop').addEventListener('click',()=>{change.removeEventListener('click',changeDemo);document.querySelector('#color-text').textContent='이벤트가 제거되었습니다.';});
+document.querySelector('#color-reset').addEventListener('click',()=>{change.addEventListener('click',changeDemo);colorDemo.style.backgroundColor='';document.querySelector('#color-text').textContent='클릭할 때마다 이 영역의 배경색이 변경됩니다.';});
+
+function openLesson(hash,scroll){
+ const target=document.getElementById(hash.replace(/^#/,''));
+ if(!target)return;
+ const details=target.querySelector('details');
+ if(details)details.open=true;
+ if(scroll)target.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('.topic-link').forEach(link=>link.addEventListener('click',()=>{
+ openLesson(link.hash,true);
+}));
+window.addEventListener('hashchange',()=>openLesson(location.hash,true));
+if(location.hash)openLesson(location.hash,false);
+const list=document.querySelector('#element-list'),status=document.querySelector('#element-status');
+function updateElementStatus(){status.textContent='현재 '+list.children.length+'개 항목';}
+document.querySelector('#element-add').addEventListener('click',()=>{
+ const li=document.createElement('li');
+ li.textContent='새 항목';
+ list.appendChild(li);
+ updateElementStatus();
+});
+document.querySelector('#element-remove').addEventListener('click',()=>{
+ if(list.lastElementChild)list.lastElementChild.remove();
+ updateElementStatus();
+});
+</script></body></html>
